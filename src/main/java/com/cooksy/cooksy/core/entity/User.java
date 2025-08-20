@@ -23,7 +23,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name = "\"user\"")
+@Table(name = "users")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -47,7 +47,7 @@ public class User {
 	
 	@NotNull
 	@NotEmpty
-	@Column(name = "email",unique = true)
+	@Column(name = "email",unique = true,nullable = false)
 	private String email;
 	
 	@NotNull

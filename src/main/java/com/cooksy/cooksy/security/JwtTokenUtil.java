@@ -9,10 +9,8 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 
 import com.cooksy.cooksy.core.entity.User;
-
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
-
 
 @Component
 public class JwtTokenUtil {
@@ -30,15 +28,15 @@ public class JwtTokenUtil {
 	}
 
 	public Claims getAllClaimsFromToken(String token) {
-
 		return Jwts.parser().setSigningKey(SecurityConstants.SECRET).parseClaimsJws(token).getBody();
+
 	}
 	public String doGenerateToken(String subject) {
 		Claims claims=Jwts.claims().setSubject(subject);
 		claims.put("scopes", Arrays.asList(new SimpleGrantedAuthority("USER")));
 
 		return Jwts.builder().setClaims(claims)
-				.setIssuer("nutrition")
+				.setIssuer("cooksy")
 				.setIssuedAt(new Date(System.currentTimeMillis()))
 				.setExpiration(new Date(System.currentTimeMillis()+SecurityConstants.EXPIRATION_TIME))
 				.signWith(io.jsonwebtoken.SignatureAlgorithm.HS256, SecurityConstants.SECRET).compact();
